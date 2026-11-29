@@ -24,6 +24,7 @@ services:
       - /dev/fuse:/dev/fuse
     environment:
       - TZ=Europe/Amsterdam
+      - ENABLE_REMOTE_AGENTS=true
     volumes:
       - /etc/localtime:/etc/localtime:ro #timezone
       - /docker/zerobyte:/var/lib/zerobyte #zerobyte config
