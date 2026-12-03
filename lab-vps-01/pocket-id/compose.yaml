@@ -1,6 +1,6 @@
 services: 
   pocket-id:
-    image: pocket-id:next
+    image: ghcr.io/pocket-id/pocket-id:next
     container_name: pocket-id
     restart: unless-stopped
     env_file: .env
