@@ -4,6 +4,7 @@ services:
     container_name: pocket-id
     restart: unless-stopped
     env_file: .env
+    user: 1000:1000
     logging:
       driver: "json-file"
       options:
