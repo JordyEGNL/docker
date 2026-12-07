@@ -1,7 +1,7 @@
 services:
   mediastack-diskchecker:
     container_name: mediastack-diskchecker
-    image: alpine:3.24.4
+    image: alpine:3.25.0
     logging:
       driver: "json-file"
       options:
