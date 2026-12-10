@@ -103,6 +103,13 @@
       "matchDatasources": ["docker"],
       "automerge": false,
       "labels": ["rc"]
+    },
+    {
+    "description": "Pinned Docker SHA digests vereisen een PR en handmatige review",
+    "matchDatasources": ["docker"],
+    "matchCurrentValue": "/@sha256:[a-f0-9]{64}$/",
+    "matchUpdateTypes": ["digest"],
+    "automerge": false
     }
   ]
 }
