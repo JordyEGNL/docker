@@ -11,11 +11,19 @@ services:
       - "10.0.10.201"
       - "10.0.10.21"
     labels:
+      # Traefik
       traefik.enable: true
       traefik.http.routers.dynacat.entryPoints: websecure
       traefik.http.services.dynacat.loadbalancer.server.port: 8080
       traefik.http.routers.dynacat.rule: Host(`home.hoebergen.net`)
       traefik.http.routers.dynacat.middlewares: localAccess@file
+
+      # Cloudflare
+      dockflare.enable: true
+      dockflare.hostname: "home.hoebergen.net"
+      dockflare.originsrvname: "home.hoebergen.net"
+      dockflare.service: "https://traefik:443"
+      dockflare.access.group: "private-sso-microsoft"
     logging:
       driver: "json-file"
       options:
