@@ -91,7 +91,7 @@ services:
   database:
     container_name: immich-postgres
     image: 
-      ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade@sha256:0ea64a51f0357fe92ddcc1883c5a84787de27624000d0557c781bff3fad46e1e
+      ghcr.io/immich-app/postgres:19-vectorchord1.5.0
     logging:
       driver: "json-file"
       options:
