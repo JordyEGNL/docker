@@ -31,6 +31,23 @@ services:
       - /mnt/virtualdisk02/immich:/immichdata
       - /docker:/docker
 
+  agent:
+    image: ghcr.io/nicotsx/zerobyte-agent:v0.46.0
+    hostname: "lab-vps-02"
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - /mnt/virtualdisk02/immich:/immichdata
+      - /docker:/docker
+      - agent-config:/var/lib/zerobyte-agent
+      - agent-cache:/var/cache/zerobyte-agent
+      - /etc/localtime:/etc/localtime:ro #timezone
+      #- /root/.config/rclone:/root/.config/rclone #rclone config
+
+volumes:
+  agent-config:
+  agent-cache:
+
 
 networks:
   default:
