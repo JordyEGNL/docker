@@ -37,8 +37,8 @@ services:
     restart: unless-stopped
     env_file: .env
     volumes:
-      - /mnt/virtualdisk02/immich:/immichdata
-      - /docker:/docker
+      - /mnt/virtualdisk02/immich:/data/immichdata
+      - /docker:/data/docker
       - agent-config:/var/lib/zerobyte-agent
       - agent-cache:/var/cache/zerobyte-agent
       - /etc/localtime:/etc/localtime:ro #timezone
