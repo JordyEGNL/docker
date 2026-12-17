@@ -22,8 +22,6 @@ services:
       traefik.http.services.termix.loadbalancer.server.port: 8080
       traefik.http.routers.termix.rule: Host(`termix.hoebergen.net`)
       traefik.http.routers.termix.middlewares: localAccess@file
-    depends_on:
-      - guacd
     networks:
       - termix-backend
       - frontend
