@@ -18,7 +18,7 @@ services:
       - TZ=Europe/Amsterdam
   immich-server:
     container_name: immich-server
-    image: ghcr.io/immich-app/immich-server:v4.0.0-rc.3
+    image: ghcr.io/immich-app/immich-server:v4.0.0
     logging:
       driver: "json-file"
       options:
@@ -34,6 +34,7 @@ services:
     volumes:
       - ${UPLOAD_LOCATION}:/usr/src/app/upload
       - /etc/localtime:/etc/localtime:ro
+      - /docker/immich/cache:/cache
     env_file:
       - ./.env
     depends_on:
@@ -59,7 +60,7 @@ services:
       - TZ=Europe/Amsterdam
   immich-machine-learning:
     container_name: immich-machine-learning
-    image: ghcr.io/immich-app/immich-machine-learning:v4.0.0-rc.3
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.0
     logging:
       driver: "json-file"
       options:
