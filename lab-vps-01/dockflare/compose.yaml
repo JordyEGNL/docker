@@ -25,7 +25,7 @@ services:
       - backend-dockflare
 
   dockflare:
-    image: alplat/dockflare:v3.1.6
+    image: alplat/dockflare:v3.1.7
     container_name: dockflare
     restart: unless-stopped
     logging:
