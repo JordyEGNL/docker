@@ -1,6 +1,6 @@
 services:
   traefik-manager:
-    image: ghcr.io/chr0nzz/traefik-manager:latest
+    image: ghcr.io/chr0nzz/traefik-manager:v2.0.0-beta.2
     container_name: traefik-manager
     restart: unless-stopped
     labels:
