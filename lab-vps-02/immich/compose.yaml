@@ -8,12 +8,14 @@ services:
         max-size: "10m"
         max-file: "3"
     network_mode: none
+    devices:
+      - "/dev/dri/renderD128:/dev/dri/renderD128"
     volumes:
       - ${DISK_ROOT}:/mnt/externaldisk:ro
     command:
       - "/bin/sh"
       - "-c"
-      - "[ -f /mnt/externaldisk/.883f4828-a568-40c6-b21e-dc3b93c2aedd ]"
+      - "[ -f /mnt/externaldisk/.883f4828-a568-40c6-b21e-dc3b93c2aedd ] && [ -r /dev/dri/renderD128 ]"
     environment:
       - TZ=Europe/Amsterdam
   immich-server:
