@@ -14,6 +14,7 @@ services:
       dockflare.hostname: "notes.hoebergen.net"
       dockflare.originsrvname: "notes.hoebergen.net"
       dockflare.service: "https://traefik:443"
+    env_file: .env
     networks:
       - frontend
     volumes:
