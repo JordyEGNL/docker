@@ -1,0 +1,24 @@
+services:
+  anchor:
+    image: ghcr.io/zhfahim/anchor:0.19.0
+    container_name: anchor
+    restart: unless-stopped
+    labels:
+      # Traefik
+      traefik.enable: true
+      traefik.http.routers.anchor.entryPoints: websecure
+      traefik.http.services.anchor.loadbalancer.server.port: 3000
+      traefik.http.routers.anchor.rule: Host(`notes.hoebergen.net`)
+      # Cloudflare
+      dockflare.enable: true
+      dockflare.hostname: "notes.hoebergen.net"
+      dockflare.originsrvname: "notes.hoebergen.net"
+      dockflare.service: "https://traefik:443"
+    networks:
+      - frontend
+    volumes:
+      - /docker/anchor/data:/data
+
+networks:
+  frontend:
+    external: true
