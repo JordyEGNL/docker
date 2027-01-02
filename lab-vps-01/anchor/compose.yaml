@@ -16,8 +16,8 @@ services:
       dockflare.service: "https://traefik:443"
     env_file: .env
     dns:
-      - "10.0.10.201"
-      - "10.0.10.21"
+      - "9.9.9.9"
+      - "1.1.1.1"
     networks:
       - frontend
     volumes:
